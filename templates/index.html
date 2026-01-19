@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>身份证号码比对系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>身份证号码比对系统</h1>
+            <p>通过实名认证API验证身份证与姓名是否匹配</p>
+            <div class="note">
+                <p>💡 <strong>使用说明</strong>：系统支持包含特殊字符（如·）的少数民族姓名查询</p>
+            </div>
+        </header>
+        
+        <main>
+            <form id="verificationForm">
+                <div class="form-group">
+                    <label for="name">真实姓名：</label>
+                    <input type="text" id="name" name="name" placeholder="请输入真实姓名">
+                    <span class="help-text">请输入2-10个汉字的真实姓名</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="idCard">身份证号码：</label>
+                    <input type="text" id="idCard" name="idCard" placeholder="请输入18位或15位身份证号码" required>
+                    <span class="help-text">支持15位或18位身份证号码</span>
+                </div>
+                
+                <button type="submit" id="verifyBtn">验证身份信息</button>
+            </form>
+            
+            <div id="result" class="result-container" style="display: none;">
+                <!--<h3>验证结果1</h3>-->
+                <div id="resultContent"></div>
+            </div>
+            
+            <div id="loading" class="loading" style="display: none;">
+                <p>正在验证中，请稍候...</p>
+            </div>
+        </main>
+        
+        <footer>
+            <p>身份证号码比对系统 &copy; 2026</p>
+        </footer>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
